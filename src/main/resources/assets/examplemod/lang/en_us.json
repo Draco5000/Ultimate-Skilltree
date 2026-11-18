@@ -1,13 +1,12 @@
 {
-  "itemGroup.examplemod": "Example Mod Tab",
-  "block.examplemod.example_block": "Example Block",
-  "item.examplemod.example_item": "Example Item",
+  "itemGroup.ultimate_skilltree": "Ultimate Skilltree Tab",
+  "block.ultimate_skilltree.example_block": "Example Block",
+  "item.ultimate_skilltree.example_item": "Example Item",
 
-  "examplemod.configuration.title": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
-  "examplemod.configuration.section.examplemod.common.toml.title": "Example Mod Configs",
-  "examplemod.configuration.items": "Item List",
-  "examplemod.configuration.logDirtBlock": "Log Dirt Block",
-  "examplemod.configuration.magicNumberIntroduction": "Magic Number Text",
-  "examplemod.configuration.magicNumber": "Magic Number"
+  "ultimate_skilltree.configuration.title": "Ultimate Skilltree Configs",
+  "ultimate_skilltree.configuration.section.ultimate_skilltree.common.toml": "Ultimate Skilltree Configs",
+  "ultimate_skilltree.configuration.items": "Item List",
+  "ultimate_skilltree.configuration.logDirtBlock": "Log Dirt Block",
+  "ultimate_skilltree.configuration.magicNumberIntroduction": "Magic Number Text",
+  "ultimate_skilltree.configuration.magicNumber": "Magic Number"
 }
