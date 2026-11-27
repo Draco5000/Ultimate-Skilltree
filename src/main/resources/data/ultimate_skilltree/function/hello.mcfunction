@@ -1,0 +1,1 @@
+tellraw @s "Hello from a function reward"

@@ -1,0 +1,17 @@
+{
+    "nodes": [
+        {"id":"strength_1","x":0,"y":0,"cost":1,"rewards":[
+        {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:diamond","count":3}},
+        {"type":"ultimate_skilltree:commands","commands":["say ${actor} unlocked strength!","effect give @s minecraft:strength 30 1"]},
+        {"type":"ultimate_skilltree:function","function":"ultimate_skilltree:hello"}
+        ]},
+        {"id":"health_boost_1","x":-40,"y":0,"conditions":[{"type":"ultimate_skilltree:any","conditions":[{"type":"ultimate_skilltree:xp_level","level":20},{"type":"ultimate_skilltree:node_unlocked","tree":"ultimate_skilltree:smithing","node":"strength_1"}]}]},
+        {"id":"speed_1","x":0,"y":-40,"cost":2,"parents":["strength_1"],"conditions":[{"type":"ultimate_skilltree:xp_level","level":5}]},
+        {"id":"speed_2","x":0,"y":-80,"cost":4,"parents":["speed_1"],"conditions":[{"type":"ultimate_skilltree:all","conditions":[{"type":"ultimate_skilltree:xp_level","level":3},{"type":"ultimate_skilltree:xp_level","level":10}]}]},
+        {"id":"jump_boost_1","x":40,"y":-60,"parents":["speed_1"],"conditions":[{"type":"ultimate_skilltree:node_unlocked","tree":"ultimate_skilltree:smithing","node":"speed_2"}]},
+        {"id":"berserk_1","x":-40,"y":-40,"conditions":[{"type":"ultimate_skilltree:not","condition":{"type":"ultimate_skilltree:node_unlocked","tree":"ultimate_skilltree:smithing","node":"speed_1"}}], "rewards":[
+        {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1}},
+        {"type":"ultimate_skilltree:commands","commands":["thiscommanddoesnotexist"],"on_failure":"cancel"}
+        ]}
+    ]
+}

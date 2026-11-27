@@ -1,0 +1,55 @@
+{
+    "nodes": [
+        {"id":"perm_0_cancel","x":0,"y":0,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":["gamemode creative @s"],"permission_level":0,"on_failure":"cancel"}
+        ]},
+        {"id":"perm_0_ignore","x":40,"y":0,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":["gamemode creative @s"],"permission_level":0}
+        ]},
+        {"id":"perm_2","x":80,"y":0,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":["gamemode creative @s"],"permission_level":2}
+        ]},
+        {"id":"perm_default","x":120,"y":0,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":["gamemode creative @s"]}
+        ]},
+        {"id":"order_function","x":0,"y":40,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":["tellraw @s \"1 - commands (before)\""]},
+            {"type":"ultimate_skilltree:function","function":"ultimate_skilltree:order_test"},
+            {"type":"ultimate_skilltree:commands","commands":["tellraw @s \"3 - commands (after)\""]}
+        ]},
+        {"id":"order_command","x":40,"y":40,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":[
+                "tellraw @s \"A - before\"",
+                "function ultimate_skilltree:order_test",
+                "tellraw @s \"C - after\""
+            ]}
+        ]},
+        {"id":"order_score","x":80,"y":40,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":["scoreboard players set @s ust_test 0"]},
+            {"type":"ultimate_skilltree:function","function":"ultimate_skilltree:set_score"},
+            {"type":"ultimate_skilltree:commands","commands":["tellraw @s [{\"text\":\"score seen after the function: \"},{\"score\":{\"name\":\"@s\",\"objective\":\"ust_test\"}}]"]}
+        ]},
+        {"id":"fail_cancel","x":0,"y":80,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1}},
+            {"type":"ultimate_skilltree:commands","commands":["clear @s minecraft:bedrock"],"on_failure":"cancel"}
+        ]},
+        {"id":"fail_ignore","x":40,"y":80,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":["clear @s minecraft:bedrock","tellraw @s \"never reached\""]},
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1}}
+        ]},
+        {"id":"stop_true","x":80,"y":80,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":[
+            "tellraw @s \"first\"",
+            "clear @s minecraft:bedrock",
+            "tellraw @s \"never reached\""
+            ]}
+        ]},
+        {"id":"stop_false","x":120,"y":80,"rewards":[
+            {"type":"ultimate_skilltree:commands","commands":[
+            "tellraw @s \"first\"",
+            "clear @s minecraft:bedrock",
+            "tellraw @s \"reached anyway\""
+            ],"stop_on_failure":false}
+        ]}
+    ]
+}

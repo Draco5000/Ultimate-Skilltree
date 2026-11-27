@@ -1,9 +1,16 @@
 package com.dracs_stuff.ultimate_skilltree;
 
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
 @Mod(UltimateSkilltree.MODID)
 public class UltimateSkilltree {
 	public static final String MODID = "ultimate_skilltree";
+
+	public UltimateSkilltree(IEventBus modEventBus) {
+		ConditionTypes.register(modEventBus);
+		RewardTypes.register(modEventBus);
+	}
+	
 
 }
