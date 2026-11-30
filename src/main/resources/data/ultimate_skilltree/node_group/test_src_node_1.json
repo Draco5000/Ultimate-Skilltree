@@ -1,0 +1,8 @@
+{
+    "priority": 4,
+    "nodes": [
+        {"tree":"ultimate_skilltree:test_sources","node":"node_wins"},
+        {"tree":"ultimate_skilltree:test_sources","node":"imposed_f"}
+    ],
+    "point_types": ["ultimate_skilltree:f"]
+}

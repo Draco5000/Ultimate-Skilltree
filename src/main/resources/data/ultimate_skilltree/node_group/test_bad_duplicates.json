@@ -1,0 +1,7 @@
+{
+    "nodes": [
+        {"tree":"ultimate_skilltree:test_sources","node":"undeclared"},
+        {"tree":"ultimate_skilltree:test_sources","node":"undeclared"}
+    ],
+    "point_types": ["ultimate_skilltree:gold", {"type":"ultimate_skilltree:gold","balance":"global"}]
+}

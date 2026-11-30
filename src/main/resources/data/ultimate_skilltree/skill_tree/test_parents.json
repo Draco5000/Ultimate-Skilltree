@@ -1,0 +1,11 @@
+{
+    "nodes": [
+        {"id":"root_a","x":0,"y":0},
+        {"id":"root_b","x":100,"y":0},
+        {"id":"all_mode","x":0,"y":40,"parents":["root_a","root_b"]},
+        {"id":"any_mode","x":50,"y":40,"parents":["root_a","root_b"],"parent_mode":"any"},
+        {"id":"none_mode","x":100,"y":40,"parents":["root_a"],"parent_mode":"none"},
+        {"id":"mutual_a","x":0,"y":80,"parents":["root_a"],"unlock_via":[{"node":"mutual_b"}]},
+        {"id":"mutual_b","x":100,"y":80,"parents":["root_b"],"unlock_via":[{"node":"mutual_a"}]}
+    ]
+}

@@ -1,0 +1,7 @@
+{
+    "nodes": [
+        {"tree":"ultimate_skilltree:test_sources","node":"ghost"},
+        {"tree":"ultimate_skilltree:nope","node":"x"}
+    ],
+    "point_types": ["ultimate_skilltree:magic"]
+}

@@ -1,0 +1,7 @@
+{
+    "nodes": [
+        {"tree":"ultimate_skilltree:test_sources","node":"group_over_tree"},
+        {"tree":"ultimate_skilltree:test_bad_sources","node":"not_declared"}
+    ],
+    "point_types": ["ultimate_skilltree:t_tree"]
+}

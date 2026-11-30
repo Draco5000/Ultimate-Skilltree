@@ -1,0 +1,5 @@
+{
+    "priority": 2,
+    "nodes": [{"tree":"ultimate_skilltree:test_sources","node":"tied"}],
+    "point_types": ["ultimate_skilltree:e"]
+}

@@ -1,0 +1,8 @@
+{
+    "priority": 1,
+    "nodes": [
+        {"tree":"ultimate_skilltree:test_sources","node":"multi"},
+        {"tree":"ultimate_skilltree:test_sources","node":"imposed"}
+    ],
+    "point_types": ["ultimate_skilltree:a", "ultimate_skilltree:b"]
+}

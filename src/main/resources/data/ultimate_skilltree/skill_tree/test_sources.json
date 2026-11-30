@@ -1,0 +1,22 @@
+{
+    "point_types": [
+        "ultimate_skilltree:t_tree",
+        {"type": "ultimate_skilltree:t_global", "balance": "global"}
+    ],
+    "nodes": [
+        {"id":"undeclared","x":0,"y":0,"costs":{"ultimate_skilltree:t_none":1}},
+        {"id":"from_tree","x":40,"y":0,"costs":{"ultimate_skilltree:t_tree":1,"ultimate_skilltree:t_global":2}},
+        {"id":"from_node","x":80,"y":0,"costs":{"ultimate_skilltree:t_node":1,"ultimate_skilltree:t_node_global":1},
+            "point_types":["ultimate_skilltree:t_node",{"type":"ultimate_skilltree:t_node_global","balance":"global"}]},
+        {"id":"layers","x":120,"y":0,"costs":{"ultimate_skilltree:t_tree":1},"point_types":["ultimate_skilltree:t_tree"]},
+        {"id":"group_over_tree","x":160,"y":0,"costs":{"ultimate_skilltree:t_tree":1}},
+        {"id":"multi","x":0,"y":40,"costs":{"ultimate_skilltree:a":1,"ultimate_skilltree:b":1,"ultimate_skilltree:c":1}},
+        {"id":"tied","x":40,"y":40,"costs":{"ultimate_skilltree:d":1,"ultimate_skilltree:e":1}},
+        {"id":"node_wins","x":80,"y":40,"costs":{"ultimate_skilltree:f":1},"point_types":["ultimate_skilltree:f"]},
+        {"id":"imposed","x":0,"y":80,"costs":{"ultimate_skilltree:a":1,"ultimate_skilltree:b":1,"ultimate_skilltree:c":1},
+            "point_sources":{"ultimate_skilltree:a":"ultimate_skilltree:test_src_ab"}},
+        {"id":"imposed_f","x":40,"y":80,"costs":{"ultimate_skilltree:f":1},
+            "point_sources":{"ultimate_skilltree:f":"ultimate_skilltree:test_src_node_1"}},
+        {"id":"cross","x":80,"y":80,"costs":{"ultimate_skilltree:shared":1}}
+    ]
+}

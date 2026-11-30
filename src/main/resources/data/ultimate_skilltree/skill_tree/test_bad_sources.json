@@ -1,0 +1,8 @@
+{
+    "nodes": [
+        {"id":"declares","x":0,"y":0,"point_types":["ultimate_skilltree:a"],"point_sources":{"ultimate_skilltree:a":"ultimate_skilltree:test_src_ab"}},
+        {"id":"unknown_group","x":40,"y":0,"point_sources":{"ultimate_skilltree:a":"ultimate_skilltree:nope"}},
+        {"id":"not_member","x":80,"y":0,"point_sources":{"ultimate_skilltree:a":"ultimate_skilltree:test_src_layer"}},
+        {"id":"not_declared","x":120,"y":0,"point_sources":{"ultimate_skilltree:a":"ultimate_skilltree:test_src_layer"}}
+    ]
+}

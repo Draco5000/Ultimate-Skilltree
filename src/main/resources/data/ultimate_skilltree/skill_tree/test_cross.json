@@ -1,0 +1,6 @@
+{
+    "nodes": [
+        {"id":"blocker","x":0,"y":0},
+        {"id":"far","x":0,"y":40,"parents":["blocker"],"unlock_via":[{"tree":"ultimate_skilltree:test_parents","node":"root_a"}]}
+    ]
+}

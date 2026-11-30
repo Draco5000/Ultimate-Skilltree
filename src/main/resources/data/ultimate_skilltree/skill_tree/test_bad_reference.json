@@ -1,0 +1,5 @@
+{
+    "nodes": [
+        {"id":"broken","x":0,"y":0,"unlock_via":[{"node":"ghost"},{"tree":"ultimate_skilltree:nope","node":"x"}]}
+    ]
+}

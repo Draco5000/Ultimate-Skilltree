@@ -1,5 +1,8 @@
 package com.dracs_stuff.ultimate_skilltree;
 
+import com.dracs_stuff.ultimate_skilltree.condition.ConditionTypes;
+import com.dracs_stuff.ultimate_skilltree.reward.RewardTypes;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 

@@ -1,0 +1,7 @@
+{
+    "nodes": [
+        {"tree":"ultimate_skilltree:test_costs","node":"plain"},
+        {"tree":"ultimate_skilltree:test_sources","node":"cross"}
+    ],
+    "point_types": ["ultimate_skilltree:shared"]
+}

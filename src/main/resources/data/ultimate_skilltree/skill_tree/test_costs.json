@@ -1,0 +1,7 @@
+{
+    "nodes": [
+        {"id":"plain","x":0,"y":0,"costs":{"ultimate_skilltree:shared":2}},
+        {"id":"multi","x":40,"y":0,"costs":{"ultimate_skilltree:magic":2,"ultimate_skilltree:gold":2}},
+        {"id":"free","x":80,"y":0}
+    ]
+}
