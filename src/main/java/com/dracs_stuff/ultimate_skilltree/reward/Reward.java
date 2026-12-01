@@ -1,5 +1,6 @@
 package com.dracs_stuff.ultimate_skilltree.reward;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 import com.dracs_stuff.ultimate_skilltree.progress.SkillContext;
@@ -12,9 +13,7 @@ public interface Reward {
 
     boolean canApply(SkillContext context);
 
-    boolean apply(SkillContext context);
-
-    default void revoke(SkillContext context) {}
+    Optional<RewardUndo> apply(SkillContext context);
 
     MapCodec<? extends Reward> codec();
 }

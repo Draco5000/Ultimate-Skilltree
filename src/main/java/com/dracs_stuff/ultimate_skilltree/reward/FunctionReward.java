@@ -24,10 +24,10 @@ public record FunctionReward(ResourceLocation function, int permissionLevel) imp
     }
 
     @Override 
-    public boolean apply(SkillContext context) {
+    public Optional<RewardUndo> apply(SkillContext context) {
         Optional<CommandFunction<CommandSourceStack>> found = context.server().getFunctions().get(function);
         if (found.isEmpty()) {
-            return false;
+            return Optional.empty();
         }
 
         CommandSourceStack base = context.actor() != null
@@ -35,7 +35,7 @@ public record FunctionReward(ResourceLocation function, int permissionLevel) imp
             : context.server().createCommandSourceStack();
         
         context.server().getFunctions().execute(found.get(), base.withPermission(permissionLevel));
-        return true;
+        return Optional.of(RewardUndo.NOTHING);
     }
 
     @Override 

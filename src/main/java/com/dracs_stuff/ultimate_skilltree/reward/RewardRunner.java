@@ -2,6 +2,7 @@ package com.dracs_stuff.ultimate_skilltree.reward;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 
@@ -25,17 +26,25 @@ public class RewardRunner {
             }
         }
 
-        List<RewardEntry> applied = new ArrayList<>();
+        List<RewardUndo> applied = new ArrayList<>();
         for (RewardEntry entry : toApply) {
-            if (entry.reward().apply(context)) {
-                applied.add(entry);
+            Optional<RewardUndo> undo = entry.reward().apply(context);
+            if (undo.isPresent()) {
+                applied.add(undo.get());
             } else if (entry.onFailure() == FailureMode.CANCEL) {
                 LOGGER.warn("Reward {} failed, cancelling.", entry.reward());
+                undoAll(applied, context);
                 return false;
             } else {
-                LOGGER.warn("Reward {} failed, skipping.");
+                LOGGER.warn("Reward {} failed, skipping.", entry.reward());
             }
         }
         return true;
+    }
+
+    private static void undoAll(List<RewardUndo> applied, SkillContext context) {
+        for (int i = applied.size() - 1; i >= 0; i--) {
+            applied.get(i).undo(context);
+        }
     }
 }

@@ -145,6 +145,13 @@ public class SkillSavedData extends SavedData {
         setDirty();
     }
 
+    public void lock(OwnerId owner, NodeId node) {
+        Set<NodeId> nodes = unlocked.get(owner);
+        if (nodes != null && nodes.remove(node)) {
+            setDirty();
+        }
+    }
+
     public Set<NodeId> getUnlocked(OwnerId owner) {
         return Set.copyOf(unlocked.getOrDefault(owner, Set.of()));
     }

@@ -1,6 +1,7 @@
 package com.dracs_stuff.ultimate_skilltree.reward;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.slf4j.Logger;
 
@@ -68,7 +69,7 @@ public record CommandsReward(List<String> commands, int permissionLevel, RunAs r
     }
 
     @Override 
-    public boolean apply(SkillContext context) {
+    public Optional<RewardUndo> apply(SkillContext context) {
         Commands commandManager = context.server().getCommands();
         boolean[] failed = {false};
 
@@ -84,11 +85,11 @@ public record CommandsReward(List<String> commands, int permissionLevel, RunAs r
             if (failed[0]) {
                 LOGGER.error("Command reward : '{}' failed", command);
                 if (stopOnFailure) {
-                return false;
+                return Optional.empty();
                 }
             }
         }
-        return true;
+        return Optional.of(RewardUndo.NOTHING);
     }
 
     @Override 

@@ -50,6 +50,10 @@
             "clear @s minecraft:bedrock",
             "tellraw @s \"reached anyway\""
             ],"stop_on_failure":false}
+        ]},
+        {"id":"drop_cancel","x":0,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:diamond","count":64}},
+            {"type":"ultimate_skilltree:commands","commands":["clear @s minecraft:bedrock"],"on_failure":"cancel"}
         ]}
     ]
 }

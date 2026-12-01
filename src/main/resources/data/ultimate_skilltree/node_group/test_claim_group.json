@@ -1,0 +1,7 @@
+{
+    "nodes": [
+        {"tree":"ultimate_skilltree:test_claim","node":"multi"},
+        {"tree":"ultimate_skilltree:test_claim","node":"cancelled"}
+    ],
+    "point_types": ["ultimate_skilltree:a"]
+}

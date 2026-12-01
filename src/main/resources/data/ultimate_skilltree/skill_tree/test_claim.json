@@ -1,0 +1,18 @@
+{
+    "nodes": [
+        {"id":"free","x":0,"y":0},
+        {"id":"paid","x":40,"y":0,"costs":{"ultimate_skilltree:gold":3}},
+        {"id":"child","x":0,"y":40,"parents":["free"],"costs":{"ultimate_skilltree:gold":1}},
+        {"id":"multi","x":40,"y":40,"costs":{"ultimate_skilltree:a":2,"ultimate_skilltree:gold":2}},
+        {"id":"cond","x":80,"y":0,"conditions":[{"type":"ultimate_skilltree:xp_level","level":1000}]},
+        {"id":"rewarded","x":80,"y":40,"costs":{"ultimate_skilltree:gold":1},"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1}}
+        ]},
+        {"id":"cancelled","x":120,"y":0,"costs":{"ultimate_skilltree:gold":2,"ultimate_skilltree:a":1},"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1}},
+            {"type":"ultimate_skilltree:commands","commands":["clear @s minecraft:bedrock"],"on_failure":"cancel"}
+        ]},
+        {"id":"alt","x":120,"y":40,"costs":[{"ultimate_skilltree:gold":5},{"ultimate_skilltree:silver":50}]},
+        {"id":"alt_free","x":160,"y":0,"costs":[{"ultimate_skilltree:gold":5},{}]}
+    ]
+}

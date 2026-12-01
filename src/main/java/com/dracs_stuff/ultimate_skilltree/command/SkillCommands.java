@@ -9,6 +9,7 @@ import java.util.concurrent.CompletableFuture;
 import com.dracs_stuff.ultimate_skilltree.UltimateSkilltree;
 import com.dracs_stuff.ultimate_skilltree.progress.OwnerId;
 import com.dracs_stuff.ultimate_skilltree.progress.PointWallet;
+import com.dracs_stuff.ultimate_skilltree.progress.SkillClaims;
 import com.dracs_stuff.ultimate_skilltree.progress.SkillContext;
 import com.dracs_stuff.ultimate_skilltree.progress.SkillSavedData;
 import com.dracs_stuff.ultimate_skilltree.reward.RewardEntry;
@@ -66,6 +67,20 @@ public class SkillCommands {
                             .then(Commands.argument("node", StringArgumentType.word())
                                 .suggests(SkillCommands::suggestNodes)
                                 .executes(SkillCommands::reward))))
+                    .then(Commands.literal("claim")
+                        .then(Commands.argument("tree", ResourceLocationArgument.id())
+                            .suggests(SkillCommands::suggestTrees)
+                            .then(Commands.argument("node", StringArgumentType.word())
+                                .suggests(SkillCommands::suggestNodes)
+                                .executes(context -> claim(context, false))
+                                .then(Commands.argument("option", IntegerArgumentType.integer(1))
+                                    .executes(context -> claim(context, true))))))
+                    .then(Commands.literal("lock")
+                        .then(Commands.argument("tree", ResourceLocationArgument.id())
+                            .suggests(SkillCommands::suggestTrees)
+                            .then(Commands.argument("node", StringArgumentType.word())
+                                .suggests(SkillCommands::suggestNodes)
+                                .executes(SkillCommands::lock))))   
                     .then(Commands.literal("points")
                         .then(Commands.literal("get")
                             .executes(SkillCommands::pointsGetAll)
@@ -205,6 +220,29 @@ public class SkillCommands {
         return 1;
     }
 
+    private static int claim(CommandContext<CommandSourceStack> context, boolean withOption) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ResourceLocation tree = ResourceLocationArgument.getId(context, "tree");
+        String nodeName = StringArgumentType.getString(context, "node");
+        int option = withOption ? IntegerArgumentType.getInteger(context, "option") : SkillClaims.AUTO_OPTION;
+
+        SkillContext skillContext = new SkillContext(player, OwnerId.player(player.getUUID()), context.getSource().getServer());
+        SkillClaims.claim(skillContext, tree, nodeName, option, result -> player.sendSystemMessage(Component.literal(tree + "/" + nodeName + ":" + result.message())));
+        return 1;
+    }
+
+    private static int lock(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ResourceLocation tree = ResourceLocationArgument.getId(context, "tree");
+        String nodeName = StringArgumentType.getString(context, "node");
+
+        SkillSavedData data = SkillSavedData.get(context.getSource().getServer());
+        data.lock(OwnerId.player(player.getUUID()), NodeId.of(tree, nodeName));
+
+        context.getSource().sendSuccess(() -> Component.literal("Node locked : " + tree + "/" + nodeName + "."), false);
+        return 1;
+    }
+
     private static int pointsGetAll(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         SkillSavedData data = SkillSavedData.get(context.getSource().getServer());
@@ -277,7 +315,17 @@ public class SkillCommands {
     private static String formatCostWithSources(SkillTree skillTree, ResourceLocation treeId, SkillNode node) {
         if (node.costs().isEmpty()) {return "free";}
         StringBuilder result = new StringBuilder();
-        for (Map.Entry<ResourceLocation, Integer> entry : node.costs().entrySet()) {
+        for (int i = 0; i < node.costs().size(); i++) {
+            if (i > 0) {result.append(" OR ");}
+            result.append(formatOption(skillTree, treeId, node, node.costs().get(i)));
+        }
+        return result.toString();
+    }
+
+    private static String formatOption(SkillTree skillTree, ResourceLocation treeId, SkillNode node, Map<ResourceLocation, Integer> option) {
+        if (option.isEmpty()) {return "free";}
+        StringBuilder result = new StringBuilder();
+        for (Map.Entry<ResourceLocation, Integer> entry : option.entrySet()) {
             if (result.length() > 0) {result.append(", ");}
             result.append(entry.getValue()).append(" ").append(entry.getKey()).append(" (").append(skillTree.sourceOf(treeId, node, entry.getKey())).append(")");
         }

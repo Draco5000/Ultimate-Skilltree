@@ -122,7 +122,7 @@ public record SkillTree(List<SkillNode> nodes, List<PointDeclaration> pointTypes
         Set<ResourceLocation> result = new LinkedHashSet<>(PointDeclaration.types(pointTypes));
         for (SkillNode node : nodes) {
             result.addAll(PointDeclaration.types(node.pointTypes()));
-            result.addAll(node.costs().keySet());
+            for (Map<ResourceLocation, Integer> option : node.costs()) {result.addAll(option.keySet());}
         }
         return result;
     }
