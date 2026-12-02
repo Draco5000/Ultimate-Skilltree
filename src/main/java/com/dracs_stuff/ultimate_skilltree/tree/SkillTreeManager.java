@@ -7,13 +7,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import org.slf4j.Logger;
-
+import com.dracs_stuff.ultimate_skilltree.log.LogCategory;
+import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.dracs_stuff.ultimate_skilltree.progress.PointTypes;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 
-import com.mojang.logging.LogUtils;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 
@@ -23,8 +22,6 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
 
 public class SkillTreeManager extends SimpleJsonResourceReloadListener {
-
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = new Gson();
     private static final String DIRECTORY = "skill_tree";
 
@@ -45,7 +42,7 @@ public class SkillTreeManager extends SimpleJsonResourceReloadListener {
             Optional<SkillTree> parsed = result.result();
             if (parsed.isEmpty()) {
                 String message = result.error().map(DataResult.Error::message).orElse("Unknown error.");
-                LOGGER.error("Skill tree {} could not be read: {}", id, message);
+                UstLog.error(LogCategory.LOAD, "Skill tree {} could not be read: {}", id, message);
                 continue;
             }
 
@@ -53,7 +50,7 @@ public class SkillTreeManager extends SimpleJsonResourceReloadListener {
             var errors = tree.validate();
             if (!errors.isEmpty()) {
                 for (String error : errors) {
-                    LOGGER.error("Skill tree {} is invalid : {}", id, error);
+                    UstLog.error(LogCategory.LOAD, "Skill tree {} is invalid : {}", id, error);
                 }
                 continue;
             }
@@ -68,7 +65,7 @@ public class SkillTreeManager extends SimpleJsonResourceReloadListener {
                 valid.put(entry.getKey(), entry.getValue());
             } else {
                 for (String error : errors) {
-                    LOGGER.error("Skilltree {} is invalid : {}", entry.getKey(), error);
+                    UstLog.error(LogCategory.LOAD, "Skilltree {} is invalid : {}", entry.getKey(), error);
                 }
             }
         }
@@ -77,7 +74,7 @@ public class SkillTreeManager extends SimpleJsonResourceReloadListener {
 
     static void publish(Map<ResourceLocation, SkillTree> valid) {
         trees = Map.copyOf(valid);
-        LOGGER.info("Loaded {} skill tree(s).", trees.size());
+        UstLog.info(LogCategory.LOAD, "Loaded {} skill tree(s).", trees.size());
     }
 
     public static Optional<SkillTree> get(ResourceLocation id) {

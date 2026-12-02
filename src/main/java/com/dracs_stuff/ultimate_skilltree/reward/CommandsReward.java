@@ -3,13 +3,11 @@ package com.dracs_stuff.ultimate_skilltree.reward;
 import java.util.List;
 import java.util.Optional;
 
-import org.slf4j.Logger;
-
+import com.dracs_stuff.ultimate_skilltree.log.LogCategory;
+import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.dracs_stuff.ultimate_skilltree.progress.SkillContext;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.ParseResults;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -19,8 +17,6 @@ import net.minecraft.commands.Commands;
 import net.minecraft.util.StringRepresentable;
 
 public record CommandsReward(List<String> commands, int permissionLevel, RunAs runAs, boolean stopOnFailure) implements Reward {
-
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     public enum RunAs implements StringRepresentable {
         ACTOR("actor"),
@@ -61,7 +57,7 @@ public record CommandsReward(List<String> commands, int permissionLevel, RunAs r
         for (String command : commands) {
             ParseResults<CommandSourceStack> parsed = dispatcher.parse(expand(command,context), source);
             if (parsed.getReader().canRead() || parsed.getContext().getCommand() == null) {
-                LOGGER.warn("Command reward: cannot parse '{}'", command);
+                UstLog.warn(LogCategory.REWARD, "Command reward: cannot parse '{}'.", command);
                 return false;
             }
         }
@@ -83,7 +79,7 @@ public record CommandsReward(List<String> commands, int permissionLevel, RunAs r
             failed[0] = false;
             commandManager.performPrefixedCommand(source, expand(command, context));
             if (failed[0]) {
-                LOGGER.error("Command reward : '{}' failed", command);
+                UstLog.error(LogCategory.REWARD, "Command reward : '{}' failed.", command);
                 if (stopOnFailure) {
                 return Optional.empty();
                 }

@@ -1,19 +1,16 @@
 package com.dracs_stuff.ultimate_skilltree.tree;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import org.slf4j.Logger;
-
+import com.dracs_stuff.ultimate_skilltree.log.LogCategory;
+import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
-import com.mojang.logging.LogUtils;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 
@@ -24,7 +21,6 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 public class NodeGroupManager extends SimpleJsonResourceReloadListener {
 
-    private static final Logger LOGGER = LogUtils.getLogger();
     private static final Gson GSON = new Gson();
     private static final String DIRECTORY = "node_group";
 
@@ -45,7 +41,7 @@ public class NodeGroupManager extends SimpleJsonResourceReloadListener {
             Optional<NodeGroup> group = result.result();
             if (group.isEmpty()) {
                 String message = result.error().map(DataResult.Error::message).orElse("Unknown error.");
-                LOGGER.error("Node group {} could not be read : {}", id, message);
+                UstLog.error(LogCategory.LOAD, "Node group {} could not be read : {}", id, message);
             } else {
                 parsed.put(id, group.get());
             }
@@ -56,7 +52,7 @@ public class NodeGroupManager extends SimpleJsonResourceReloadListener {
 
     static void publish(Map<ResourceLocation, NodeGroup> valid) {
         groups = Map.copyOf(valid);
-        LOGGER.info("Loaded {} node group(s).", groups.size());
+        UstLog.info(LogCategory.LOAD, "Loaded {} node group(s).", groups.size());
     }
 
     public static Map<ResourceLocation, NodeGroup> groupsOf(NodeId node) {

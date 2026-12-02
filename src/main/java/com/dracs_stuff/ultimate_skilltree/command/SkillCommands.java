@@ -7,6 +7,8 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import com.dracs_stuff.ultimate_skilltree.UltimateSkilltree;
+import com.dracs_stuff.ultimate_skilltree.log.LogLevel;
+import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.dracs_stuff.ultimate_skilltree.progress.OwnerId;
 import com.dracs_stuff.ultimate_skilltree.progress.PointWallet;
 import com.dracs_stuff.ultimate_skilltree.progress.SkillClaims;
@@ -112,6 +114,15 @@ public class SkillCommands {
                                         .then(Commands.argument("node", StringArgumentType.word())
                                             .suggests(SkillCommands::suggestNodes)
                                             .executes(context -> pointsChange(context, true, true)))))))))
+                .then(Commands.literal("log")
+                    .then(Commands.literal("show")
+                        .executes(context -> logShow(context, 10))
+                        .then(Commands.argument("lines", IntegerArgumentType.integer(1, 50))
+                            .executes(context -> logShow(context, IntegerArgumentType.getInteger(context, "lines")))))
+                    .then(Commands.literal("level")
+                        .then(Commands.argument("level", StringArgumentType.word())
+                            .suggests(SkillCommands::suggestLogLevels)
+                            .executes(SkillCommands::logLevel))))
         );
     }
 
@@ -344,5 +355,32 @@ public class SkillCommands {
 
     private static CompletableFuture<Suggestions> suggestPointTypes(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
         return SharedSuggestionProvider.suggestResource(SkillTreeManager.pointTypes(), builder);
+    }
+
+    private static int logShow(CommandContext<CommandSourceStack> context, int lines) {
+        List<String> tail = UstLog.tail(lines);
+        if (tail.isEmpty()) {
+            context.getSource().sendSuccess(() -> Component.literal("The log is empty."), false);
+            return 0;
+        }
+        for (String line : tail) {context.getSource().sendSuccess(() -> Component.literal(line), false);}
+        return tail.size();
+    }
+
+    private static int logLevel(CommandContext<CommandSourceStack> context) {
+        String name = StringArgumentType.getString(context, "level");
+        Optional<LogLevel> level = LogLevel.byName(name);
+        if (level.isEmpty()) {
+            context.getSource().sendFailure(Component.literal("Unknown log level : " + name + "."));
+            return 0;
+        }
+
+        UstLog.setMinimumLevel(level.get());
+        context.getSource().sendSuccess(() -> Component.literal("Log level : " + level.get() + "."), false);
+        return 1;
+    }
+
+    private static CompletableFuture<Suggestions> suggestLogLevels(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+        return SharedSuggestionProvider.suggest(List.of("debug", "info", "warn", "error"), builder);
     }
 }

@@ -4,14 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.slf4j.Logger;
-
+import com.dracs_stuff.ultimate_skilltree.log.LogCategory;
+import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.dracs_stuff.ultimate_skilltree.progress.SkillContext;
-import com.mojang.logging.LogUtils;
 
 public class RewardRunner {
-
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     public static boolean run(List<RewardEntry> entries, SkillContext context) {
         List<RewardEntry> toApply = new ArrayList<>();
@@ -19,10 +16,10 @@ public class RewardRunner {
             if (entry.reward().canApply(context)) {
                 toApply.add(entry);
             } else if (entry.onFailure() == FailureMode.CANCEL) {
-                LOGGER.warn("Reward {} cannot be applied, cancelling.", entry.reward());
+                UstLog.warn(LogCategory.REWARD, "Reward {} cannot be applied, cancelling.", entry.reward());
                 return false;
             } else {
-                LOGGER.warn("Reward {} cannot be applied, skipping.", entry.reward());
+                UstLog.warn(LogCategory.REWARD, "Reward {} cannot be applied, skipping.", entry.reward());
             }
         }
 
@@ -32,11 +29,11 @@ public class RewardRunner {
             if (undo.isPresent()) {
                 applied.add(undo.get());
             } else if (entry.onFailure() == FailureMode.CANCEL) {
-                LOGGER.warn("Reward {} failed, cancelling.", entry.reward());
+                UstLog.warn(LogCategory.REWARD, "Reward {} failed, cancelling.", entry.reward());
                 undoAll(applied, context);
                 return false;
             } else {
-                LOGGER.warn("Reward {} failed, skipping.", entry.reward());
+                UstLog.warn(LogCategory.REWARD, "Reward {} failed, skipping.", entry.reward());
             }
         }
         return true;

@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Consumer;
 
+import com.dracs_stuff.ultimate_skilltree.log.LogCategory;
+import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.dracs_stuff.ultimate_skilltree.reward.RewardRunner;
 import com.dracs_stuff.ultimate_skilltree.tree.NodeId;
 import com.dracs_stuff.ultimate_skilltree.tree.SkillNode;
@@ -28,7 +30,11 @@ public class SkillClaims {
     private SkillClaims() {}
 
     public static void claim(SkillContext context, ResourceLocation treeId, String nodeId, int option, Consumer<ClaimResult> onDone) {
-        context.server().execute(() -> onDone.accept(process(context, treeId, nodeId, option)));
+        context.server().execute(() -> {
+            ClaimResult result = process(context, treeId, nodeId, option);
+            logResult(context, treeId, nodeId, result);
+            onDone.accept(result);
+        });
     }
 
     public static void clearCooldowns() {cooldowns.clear();}
@@ -106,5 +112,11 @@ public class SkillClaims {
             if (data.getPoints(owner, entry.getKey()) < entry.getValue()) {return false;}
         }
         return true;
+    }
+
+    private static void logResult(SkillContext context, ResourceLocation treeId, String nodeId, ClaimResult result) {
+        if (result == ClaimResult.SUCCESS) {UstLog.info(LogCategory.CLAIM, "Node {}/{} unlocked for {}.", treeId, nodeId, context.owner());}
+        else if (result == ClaimResult.REWARDS_CANCELLED) {UstLog.warn(LogCategory.CLAIM, "Rewards of node {}/{} were cancelled for {}.", treeId, nodeId, context.owner());}
+        else {UstLog.debug(LogCategory.CLAIM, "Claim of node {}/{} refused for {} : {}.", treeId, nodeId, context.owner(), result.message());}
     }
 }

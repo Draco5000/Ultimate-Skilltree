@@ -8,15 +8,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
+import com.dracs_stuff.ultimate_skilltree.log.LogCategory;
+import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 
 import net.minecraft.resources.ResourceLocation;
 
 public class SkillDataReload {
-
-    private static final Logger LOGGER = LogUtils.getLogger();
 
     private static  Map<ResourceLocation, SkillTree> pendingTrees = null;
     private static Map<ResourceLocation, NodeGroup> pendingGroups = null;
@@ -55,7 +52,7 @@ public class SkillDataReload {
                 valid.put(entry.getKey(), entry.getValue());
             } else {
                 for (String error : errors) {
-                    LOGGER.error("Node group {} is invalid : {}", entry.getKey(), error);
+                    UstLog.error(LogCategory.LOAD, "Node group {} is invalid : {}", entry.getKey(), error);
                 }
             }
         }
@@ -72,7 +69,7 @@ public class SkillDataReload {
                             for (PointDeclaration declaration : first.pointTypes()) {
                                 ResourceLocation type = declaration.type();
                                 if (PointDeclaration.find(second.pointTypes(), type).isPresent() && !settledByNode(trees, node, type)) {
-                                    LOGGER.error("Node '{}' of tree '{}' is in groups '{}' and '{}', which both set point type '{}' with priority {}. Both groups are rejected.",
+                                    UstLog.error(LogCategory.LOAD, "Node '{}' of tree '{}' is in groups '{}' and '{}', which both set point type '{}' with priority {}. Both groups are rejected.",
                                         node.node(), node.tree(), ids.get(i), ids.get(j), type, first.priority());
                                     rejected.add(ids.get(i));
                                     rejected.add(ids.get(j));
@@ -128,7 +125,7 @@ public class SkillDataReload {
                 for (Map.Entry<ResourceLocation, ResourceLocation> source : node.pointSources().entrySet()) {
                     String error = checkSource(treeId, node, source.getKey(), source.getValue(), groups);
                     if (error != null) {
-                        LOGGER.error("Skill tree {} is invalid : {}", treeId, error);
+                        UstLog.error(LogCategory.LOAD, "Skill tree {} is invalid : {}", treeId, error);
                         ok = false;
                     }
                 }
