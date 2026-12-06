@@ -1,5 +1,7 @@
 package com.dracs_stuff.ultimate_skilltree.reward;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import com.dracs_stuff.ultimate_skilltree.progress.SkillContext;
@@ -11,11 +13,15 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-public record GiveItemReward(ItemStack item) implements Reward {
+public record GiveItemReward(ItemStack item, List<DestinationId> destinations) implements Reward {
 
+    private static final List<DestinationId> DEFAULT_DESTINATIONS = List.of(DestinationId.INVENTORY, DestinationId.BACKPACK, DestinationId.CURIOS);
     public static final MapCodec<GiveItemReward> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-        ItemStack.CODEC.fieldOf("item").forGetter(GiveItemReward::item)
+        ItemStack.CODEC.fieldOf("item").forGetter(GiveItemReward::item),
+        DestinationId.CODEC.listOf().optionalFieldOf("destinations", DEFAULT_DESTINATIONS).forGetter(GiveItemReward::destinations)
     ).apply(instance, GiveItemReward::new));
+
+    public GiveItemReward {destinations = List.copyOf(destinations);}
 
     @Override 
     public boolean canApply(SkillContext context) {
@@ -23,8 +29,8 @@ public record GiveItemReward(ItemStack item) implements Reward {
         if (actor == null) {
             return false;
         }
-        Inventory inventory = actor.getInventory();
-        return inventory.getFreeSlot() != -1 || inventory.getSlotWithRemainingSpace(item) != -1;
+        for (ItemDestination destination : availableDestinations()) {if (destination.room(actor, item) > 0) {return true;}}
+        return false;
     }
 
     @Override 
@@ -34,49 +40,35 @@ public record GiveItemReward(ItemStack item) implements Reward {
             return Optional.empty();
         }
 
-        Inventory inventory = actor.getInventory();
-        int[] before = snapshot(inventory);
-
-        ItemStack copy = item.copy();
-        inventory.add(copy);
-        int[] after = snapshot(inventory);
-        int[] given = new int[after.length];
-        for (int slot = 0; slot < given.length; slot++) {
-            given[slot] = Math.max(0, after[slot] - before[slot]);
-        }
-
-        ItemEntity dropped = copy.isEmpty() ? null : actor.drop(copy, false);
-
-        return Optional.of(undoContext -> undo(actor, given, dropped));
-    }
-
-    private int[] snapshot(Inventory inventory) {
-        int[] counts = new int[inventory.getContainerSize()];
-        for (int slot = 0; slot < counts.length; slot++) {
-            ItemStack stack = inventory.getItem(slot);
-            if (ItemStack.isSameItemSameComponents(stack, item)) {
-                counts[slot] += stack.getCount();
+        ItemStack remaining = item.copy();
+        List<RewardUndo> undos = new ArrayList<>();
+        for (ItemDestination destination : availableDestinations()) {
+            if (!remaining.isEmpty()) {
+                Placement placement = destination.give(actor, remaining);
+                remaining.shrink(placement.count());
+                undos.add(placement.undo());
             }
         }
-        return counts;
+
+        ItemEntity dropped = remaining.isEmpty() ? null : actor.drop(remaining, false);
+        return Optional.of(undoContext -> undoAll(undos, dropped, undoContext));
     }
 
-    private void undo(ServerPlayer actor, int[] given, ItemEntity dropped) {
-        if (dropped != null && !dropped.isRemoved()) {
-            dropped.discard();
+    private static void undoAll(List<RewardUndo> undos, ItemEntity dropped, SkillContext context) {
+        if (dropped != null && !dropped.isRemoved()) {dropped.discard();}
+        for (int i = undos.size() - 1; i >= 0; i--) {
+            undos.get(i).undo(context);
         }
+    }
 
-        Inventory inventory = actor.getInventory();
-        for (int slot = 0; slot < given.length && slot < inventory.getContainerSize(); slot++) {
-            ItemStack stack = inventory.getItem(slot);
-            if (given[slot] > 0 && ItemStack.isSameItemSameComponents(stack, item)) {
-                stack.shrink(Math.min(given[slot], stack.getCount()));
-            }
+    private List<ItemDestination> availableDestinations() {
+        List<ItemDestination> result = new ArrayList<>();
+        for (DestinationId id : destinations) {
+            ItemDestinations.get(id).ifPresent(result::add);
         }
+        return result;
     }
 
     @Override 
-    public MapCodec<? extends Reward> codec() {
-        return CODEC;
-    }
+    public MapCodec<? extends Reward> codec() {return CODEC;}
 }

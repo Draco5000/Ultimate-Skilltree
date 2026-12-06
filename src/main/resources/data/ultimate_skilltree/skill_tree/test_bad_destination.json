@@ -1,0 +1,7 @@
+{
+    "nodes": [
+        {"id":"x","x":0,"y":0,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1},"destinations":["nope"]}
+        ]}
+    ]
+}

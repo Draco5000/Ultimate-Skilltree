@@ -26,6 +26,9 @@ public class ConditionTypes {
         TYPES.register("any", () -> AnyCondition.CODEC);
         TYPES.register("not", () -> NotCondition.CODEC);
         TYPES.register("node_unlocked", () -> NodeUnlockedCondition.CODEC);
+        TYPES.register("scoreboard", () -> ScoreboardCondition.CODEC);
+        TYPES.register("advancement", () -> AdvancementCondition.CODEC);
+        TYPES.register("node_available", () -> NodeAvailableCondition.CODEC);
     }
 
     public static void register(IEventBus modEventBus) {

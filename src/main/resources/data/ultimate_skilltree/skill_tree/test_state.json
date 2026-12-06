@@ -1,0 +1,27 @@
+{
+    "nodes": [
+        {"id":"score","x":0,"y":0,"conditions":[
+            {"type":"ultimate_skilltree:scoreboard","objective":"ust_test","min":5}
+        ]},
+        {"id":"holder","x":40,"y":0,"conditions":[
+            {"type":"ultimate_skilltree:scoreboard","objective":"ust_test","min":3,"holder":"#boss"}
+        ]},
+        {"id":"no_objective","x":80,"y":0,"conditions":[
+            {"type":"ultimate_skilltree:scoreboard","objective":"ust_missing","min":1}
+        ]},
+        {"id":"not_score","x":120,"y":0,"conditions":[
+            {"type":"ultimate_skilltree:not","condition":{"type":"ultimate_skilltree:scoreboard","objective":"ust_test","min":5}}
+        ]},
+        {"id":"advancement","x":0,"y":40,"conditions":[
+            {"type":"ultimate_skilltree:advancement","advancement":"minecraft:story/mine_stone"}
+        ]},
+        {"id":"no_advancement","x":40,"y":40,"conditions":[
+            {"type":"ultimate_skilltree:advancement","advancement":"minecraft:story/does_not_exist"}
+        ]},
+        {"id":"base","x":0,"y":80},
+        {"id":"child","x":40,"y":80,"parents":["base"]},
+        {"id":"watch_child","x":80,"y":80,"conditions":[
+            {"type":"ultimate_skilltree:node_available","tree":"ultimate_skilltree:test_state","node":"child"}
+        ]}
+    ]
+}

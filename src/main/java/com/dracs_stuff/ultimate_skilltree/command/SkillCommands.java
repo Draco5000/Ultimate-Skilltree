@@ -17,6 +17,7 @@ import com.dracs_stuff.ultimate_skilltree.progress.SkillSavedData;
 import com.dracs_stuff.ultimate_skilltree.reward.RewardEntry;
 import com.dracs_stuff.ultimate_skilltree.reward.RewardRunner;
 import com.dracs_stuff.ultimate_skilltree.tree.NodeId;
+import com.dracs_stuff.ultimate_skilltree.tree.NodeView;
 import com.dracs_stuff.ultimate_skilltree.tree.PointSource;
 import com.dracs_stuff.ultimate_skilltree.tree.SkillNode;
 import com.dracs_stuff.ultimate_skilltree.tree.SkillTree;
@@ -82,7 +83,13 @@ public class SkillCommands {
                             .suggests(SkillCommands::suggestTrees)
                             .then(Commands.argument("node", StringArgumentType.word())
                                 .suggests(SkillCommands::suggestNodes)
-                                .executes(SkillCommands::lock))))   
+                                .executes(SkillCommands::lock))))
+                    .then(Commands.literal("describe")
+                        .then(Commands.argument("tree", ResourceLocationArgument.id())
+                            .suggests(SkillCommands::suggestTrees)
+                            .then(Commands.argument("node", StringArgumentType.word())
+                                .suggests(SkillCommands::suggestNodes)
+                                .executes(SkillCommands::describe)))) 
                     .then(Commands.literal("points")
                         .then(Commands.literal("get")
                             .executes(SkillCommands::pointsGetAll)
@@ -383,4 +390,39 @@ public class SkillCommands {
     private static CompletableFuture<Suggestions> suggestLogLevels(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
         return SharedSuggestionProvider.suggest(List.of("debug", "info", "warn", "error"), builder);
     }
+
+    private static int describe(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ResourceLocation tree = ResourceLocationArgument.getId(context, "tree");
+        String nodeName = StringArgumentType.getString(context, "node");
+
+        Optional<SkillTree> skillTree = SkillTreeManager.get(tree);
+        if (skillTree.isEmpty()) {
+            context.getSource().sendFailure(Component.literal("Unknown Skilltree : " + tree + "."));
+            return 0;
+        }
+
+        Optional<SkillNode> node = skillTree.get().findNode(nodeName);
+        if (node.isEmpty()) {
+            context.getSource().sendFailure(Component.literal("Unknown Node : '" + nodeName + "' in tree '" + tree + "."));
+            return 0;
+        }
+
+        SkillSavedData data = SkillSavedData.get(context.getSource().getServer());
+        boolean unlocked = data.isUnlocked(OwnerId.player(player.getUUID()), NodeId.of(tree, nodeName));
+        NodeView view = NodeView.of(node.get(), unlocked);
+
+        send(context, Component.literal("Node " + tree + "/" + nodeName + " (unlocked : " + unlocked + ")."));
+        send(context, Component.literal("Name : ").append(view.name().orElse(Component.literal("-"))));
+        send(context, Component.literal("Description : ").append(view.description().orElse(Component.literal("-"))));
+        send(context, Component.literal("Conditions (" + view.hiddenConditions() + " hidden) : "));
+        for (Component line : view.conditions()) {send(context, Component.literal("- ").append(line));}
+        
+        send(context, Component.literal("Rewards (" + view.hiddenRewards() + " hidden) : "));
+        for (Component line : view.rewards()) {send(context, Component.literal("- ").append(line));}
+
+        return 1;
+    }
+
+    private static void send(CommandContext<CommandSourceStack> context, Component message) throws CommandSyntaxException {context.getSource().sendSuccess(() -> message, false);}
 }

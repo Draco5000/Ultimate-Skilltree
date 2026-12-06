@@ -6,6 +6,8 @@ import java.util.function.Function;
 import com.dracs_stuff.ultimate_skilltree.progress.SkillContext;
 import com.mojang.serialization.MapCodec;
 
+import net.minecraft.network.chat.Component;
+
 public interface Reward {
 
     MapCodec<Reward> MAP_CODEC = RewardTypes.REGISTRY.byNameCodec()
@@ -16,4 +18,6 @@ public interface Reward {
     Optional<RewardUndo> apply(SkillContext context);
 
     MapCodec<? extends Reward> codec();
+
+    default Component describe() {return Component.literal(String.valueOf(RewardTypes.REGISTRY.getKey(codec())));}
 }

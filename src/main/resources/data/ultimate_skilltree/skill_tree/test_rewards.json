@@ -54,6 +54,32 @@
         {"id":"drop_cancel","x":0,"y":120,"rewards":[
             {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:diamond","count":64}},
             {"type":"ultimate_skilltree:commands","commands":["clear @s minecraft:bedrock"],"on_failure":"cancel"}
+        ]},
+        {"id":"dest_inventory","x":40,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1},"destinations":["inventory"],"on_failure":"cancel"}
+        ]},
+        {"id":"dest_none","x":120,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1},"destinations":[],"on_failure":"cancel"}
+        ]},
+        {"id":"dest_backpack","x":200,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1},"destinations":["backpack"],"on_failure":"cancel"}
+        ]},
+        {"id":"cancel_backpack","x":280,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1},"destinations":["backpack"],"on_failure":"cancel"},
+            {"type":"ultimate_skilltree:commands","commands":["clear @s minecraft:bedrock"],"on_failure":"cancel"}
+        ]},
+        {"id":"order_backpack_first","x":320,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1},"destinations":["backpack","inventory"],"on_failure":"cancel"}
+        ]},
+        {"id":"dest_curios_back","x":360,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"sophisticatedbackpacks:backpack","count":1},"destinations":["curios"],"on_failure":"cancel"}
+        ]},
+        {"id":"cancel_curios_back","x":400,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"sophisticatedbackpacks:backpack","count":1},"destinations":["curios"],"on_failure":"cancel"},
+            {"type":"ultimate_skilltree:commands","commands":["clear @s minecraft:bedrock"],"on_failure":"cancel"}
+        ]},
+        {"id":"order_curios_first","x":440,"y":120,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"sophisticatedbackpacks:backpack","count":1},"destinations":["curios","inventory"],"on_failure":"cancel"}
         ]}
     ]
 }

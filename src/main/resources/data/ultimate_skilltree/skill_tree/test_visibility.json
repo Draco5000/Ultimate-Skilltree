@@ -1,0 +1,34 @@
+{
+    "nodes": [
+        {"id":"plain","x":0,"y":0},
+        {"id":"named","x":40,"y":0,
+            "name":"Fire Mastery",
+            "description":{"text":"Burns things.","color":"red"}},
+        {"id":"hidden_name","x":80,"y":0,
+            "name":"Secret",
+            "name_visibility":{"mode":"hidden"}},
+        {"id":"replaced_name","x":120,"y":0,
+            "name":"Secret Technique",
+            "name_visibility":{"mode":"replaced","replacement":"???"}},
+        {"id":"keep_hidden","x":160,"y":0,
+            "name":"Never revealed",
+            "name_visibility":{"mode":"replaced","replacement":"???","reveal_on_unlock":false}},
+        {"id":"hidden_reveal","x":0,"y":40,
+            "description":"Revealed once unlocked.",
+            "description_visibility":{"mode":"hidden","reveal_on_unlock":true}},
+        {"id":"conditions","x":40,"y":40,"conditions":[
+            {"type":"ultimate_skilltree:xp_level","level":1},
+            {"type":"ultimate_skilltree:scoreboard","objective":"ust_test","min":1,"visibility":{"mode":"hidden"}},
+            {"type":"ultimate_skilltree:advancement","advancement":"minecraft:story/mine_stone","visibility":{"mode":"replaced","replacement":"A secret advancement"}},
+            {"type":"ultimate_skilltree:all","conditions":[
+                {"type":"ultimate_skilltree:xp_level","level":2},
+                {"type":"ultimate_skilltree:xp_level","level":3,"visibility":{"mode":"hidden"}}
+            ]}
+        ]},
+        {"id":"rewards","x":80,"y":40,"rewards":[
+            {"type":"ultimate_skilltree:give_item","item":{"id":"minecraft:emerald","count":1}},
+            {"type":"ultimate_skilltree:commands","commands":["say hidden reward"],"visibility":{"mode":"hidden"}},
+            {"type":"ultimate_skilltree:commands","commands":["say replaced reward"],"visibility":{"mode":"replaced","replacement":"A surprise"}}
+        ]}
+    ]
+}
