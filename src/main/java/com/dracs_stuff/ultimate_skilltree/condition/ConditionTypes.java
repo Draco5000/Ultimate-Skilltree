@@ -29,6 +29,7 @@ public class ConditionTypes {
         TYPES.register("scoreboard", () -> ScoreboardCondition.CODEC);
         TYPES.register("advancement", () -> AdvancementCondition.CODEC);
         TYPES.register("node_available", () -> NodeAvailableCondition.CODEC);
+        TYPES.register("points", () -> PointsCondition.CODEC);
     }
 
     public static void register(IEventBus modEventBus) {

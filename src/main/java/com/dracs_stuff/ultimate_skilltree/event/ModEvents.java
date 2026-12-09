@@ -1,6 +1,7 @@
 package com.dracs_stuff.ultimate_skilltree.event;
 
 import com.dracs_stuff.ultimate_skilltree.UltimateSkilltree;
+import com.dracs_stuff.ultimate_skilltree.experience.PointTypeManager;
 import com.dracs_stuff.ultimate_skilltree.progress.SkillClaims;
 import com.dracs_stuff.ultimate_skilltree.tree.NodeGroupManager;
 import com.dracs_stuff.ultimate_skilltree.tree.SkillTreeManager;
@@ -17,6 +18,7 @@ public class ModEvents {
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(new SkillTreeManager());
         event.addListener(new NodeGroupManager());
+        event.addListener(new PointTypeManager());
     }
 
     @SubscribeEvent 

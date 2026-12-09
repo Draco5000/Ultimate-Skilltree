@@ -1,0 +1,8 @@
+{
+    "max": 5,
+    "sources": [
+        {"type": "ultimate_skilltree:custom_event", "event": "ultimate_skilltree:test_a", "amount": 1},
+        {"type": "ultimate_skilltree:custom_event", "event": "ultimate_skilltree:test_b", "amount": 2,
+            "when": [{"type": "ultimate_skilltree:node_available", "tree": "ultimate_skilltree:test_state", "node": "child"}]}
+    ]
+}

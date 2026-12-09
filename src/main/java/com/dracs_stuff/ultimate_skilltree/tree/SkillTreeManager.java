@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import com.dracs_stuff.ultimate_skilltree.experience.PointTypeManager;
 import com.dracs_stuff.ultimate_skilltree.log.LogCategory;
 import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.dracs_stuff.ultimate_skilltree.progress.PointTypes;
@@ -92,6 +93,7 @@ public class SkillTreeManager extends SimpleJsonResourceReloadListener {
             result.addAll(tree.allPointTypes());
         }
         result.addAll(NodeGroupManager.pointTypes());
+        result.addAll(PointTypeManager.all().keySet());
         return result;
     }
 }

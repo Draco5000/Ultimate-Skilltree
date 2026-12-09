@@ -1,5 +1,6 @@
 package com.dracs_stuff.ultimate_skilltree.command;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -7,6 +8,8 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import com.dracs_stuff.ultimate_skilltree.UltimateSkilltree;
+import com.dracs_stuff.ultimate_skilltree.experience.Experience;
+import com.dracs_stuff.ultimate_skilltree.experience.PointTypeManager;
 import com.dracs_stuff.ultimate_skilltree.log.LogLevel;
 import com.dracs_stuff.ultimate_skilltree.log.UstLog;
 import com.dracs_stuff.ultimate_skilltree.progress.OwnerId;
@@ -130,6 +133,12 @@ public class SkillCommands {
                         .then(Commands.argument("level", StringArgumentType.word())
                             .suggests(SkillCommands::suggestLogLevels)
                             .executes(SkillCommands::logLevel))))
+                .then(Commands.literal("event")
+                    .then(Commands.argument("event", ResourceLocationArgument.id())
+                        .suggests(SkillCommands::suggestEvents)
+                        .executes(context -> fireEvent(context, 1))
+                        .then(Commands.argument("times", IntegerArgumentType.integer(1))
+                            .executes(context -> fireEvent(context, IntegerArgumentType.getInteger(context, "times"))))))
         );
     }
 
@@ -391,6 +400,12 @@ public class SkillCommands {
         return SharedSuggestionProvider.suggest(List.of("debug", "info", "warn", "error"), builder);
     }
 
+    private static CompletableFuture<Suggestions> suggestEvents(CommandContext<CommandSourceStack> context, SuggestionsBuilder builder) {
+        List<String> names = new ArrayList<>();
+        for (ResourceLocation event : PointTypeManager.customEvents()) {names.add(event.toString());}
+        return SharedSuggestionProvider.suggest(names, builder);
+    }
+
     private static int describe(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
         ServerPlayer player = context.getSource().getPlayerOrException();
         ResourceLocation tree = ResourceLocationArgument.getId(context, "tree");
@@ -422,6 +437,15 @@ public class SkillCommands {
         for (Component line : view.rewards()) {send(context, Component.literal("- ").append(line));}
 
         return 1;
+    }
+
+    private static int fireEvent(CommandContext<CommandSourceStack> context, int times) throws CommandSyntaxException {
+        ServerPlayer player = context.getSource().getPlayerOrException();
+        ResourceLocation event = ResourceLocationArgument.getId(context, "event");
+
+        int matched = Experience.fireCustomEvent(player, event, times);
+        context.getSource().sendSuccess(() -> Component.literal("Event " + event + " fired " + times + " time(s), " + matched + " source(s) matched."), false);
+        return matched;
     }
 
     private static void send(CommandContext<CommandSourceStack> context, Component message) throws CommandSyntaxException {context.getSource().sendSuccess(() -> message, false);}

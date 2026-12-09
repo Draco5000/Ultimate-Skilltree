@@ -1,0 +1,11 @@
+{
+    "nodes": [
+        {"id":"needs_3","x":0,"y":0,"conditions":[
+            {"type":"ultimate_skilltree:points","point_type":"ultimate_skilltree:test_xp","min":3}
+        ]},
+        {"id":"needs_5","x":40,"y":0,"conditions":[
+            {"type":"ultimate_skilltree:points","point_type":"ultimate_skilltree:test_xp","min":5}
+        ]},
+        {"id":"spend","x":80,"y":0,"costs":{"ultimate_skilltree:test_xp":2}}
+    ]
+}

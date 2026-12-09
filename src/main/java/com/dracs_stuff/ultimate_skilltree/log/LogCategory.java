@@ -4,5 +4,6 @@ public enum LogCategory {
     LOAD,
     CLAIM,
     REWARD,
-    CONDITION
+    CONDITION,
+    EXPERIENCE
 }

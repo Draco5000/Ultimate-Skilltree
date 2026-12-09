@@ -6,6 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import com.dracs_stuff.ultimate_skilltree.experience.PointTypeManager;
 import com.dracs_stuff.ultimate_skilltree.tree.NodeId;
 import com.dracs_stuff.ultimate_skilltree.tree.PointSource;
 
@@ -165,7 +166,7 @@ public class SkillSavedData extends SavedData {
     }
 
     public void setPoints(OwnerId owner, PointWallet wallet, int amount) {
-        int clamped = Math.max(0, amount);
+        int clamped = Math.min(PointTypeManager.maxOf(wallet.type()), Math.max(0, amount));
         if (clamped == 0) {
             Map<PointWallet, Integer> balances = points.get(owner);
             if (balances != null) {

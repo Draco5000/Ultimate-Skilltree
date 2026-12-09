@@ -1,0 +1,5 @@
+{
+    "sources": [
+        {"type": "ultimate_skilltree:custom_event", "event": "ultimate_skilltree:test_a", "amount": 10}
+    ]
+}
